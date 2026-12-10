@@ -1,0 +1,36 @@
+name: Update wiki search index
+
+# The wiki viewer (hosted on the web server) reads docs/*.md straight from this repository.
+# Only the search index needs to be generated; this workflow keeps docs/search.json up to date.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-search-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build_index.py docs
+      - name: Commit the index if it changed
+        run: |
+          if [ -n "$(git status --porcelain docs/search.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/search.json
+            git commit -m "Update wiki search index [skip ci]"
+            git push
+          fi
