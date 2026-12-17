@@ -15,15 +15,8 @@ Compatibility List:
 * Intel® Graphics (Intel® 3 Series)
 * Up to 24GB LPDDR5
 * Up to 256GB UFS
-* 40Pin Header
 
 [Full Specifications](https://up-board.org/up-wcl-series/#TechSpecs) are available on up-board.org website.
-
-## Pinout
-
-This board includes a standard 40pin header as most of our UP series platforms.
-
-More information can be found here: [40Pin Header](40Pin-Header.md)
 
 ## Extra Features
 
